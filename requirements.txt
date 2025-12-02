@@ -1,0 +1,14 @@
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+requests
+cvxpy
+streamlit
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+aiofiles
+plotly
