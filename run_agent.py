@@ -1,24 +1,49 @@
+# run_agent.py
+
+"""
+Simple standalone script to run the Campaign Budget Allocation Agent.
+
+Usage:
+    python run_agent.py
+"""
+
 from src.agent import BudgetAllocatorAgent
+import os
 
-# Initialize agent
-agent = BudgetAllocatorAgent()
 
-# Load data
-agent.fit_from_csv("data/cleaned_marketing_history.csv")
+def main():
 
-# Add benchmark information
-agent.enrich_with_benchmarks()
+    csv_path = "data/cleaned_marketing_history.csv"
 
-# Run optimization (NO keyword argument)
-result = agent.recommend(10000, mode="diminishing")
+    if not os.path.exists(csv_path):
+        raise FileNotFoundError(
+            f"Dataset not found at: {csv_path}\n"
+            "Run prepare_data.py first to generate the cleaned dataset."
+        )
 
-print("=== Allocation ===")
-for ch, amt in result["allocation"].items():
-    print(f"{ch}: ${amt:,.2f}")
+    # Initialize agent
+    agent = BudgetAllocatorAgent()
 
-print("\n=== Expected Conversions ===")
-for ch, conv in result["expected_conversions"].items():
-    print(f"{ch}: {conv:.2f}")
+    print("📥 Loading dataset...")
+    agent.fit_from_csv(csv_path)
 
-print("\nTotal Expected:", result["total_expected_conversions"])
-print("Expected Revenue:", result["expected_revenue"])
+    print("📊 Enriching with benchmark info...")
+    agent.enrich_with_benchmarks()
+
+    print("🚀 Running optimization...\n")
+    result = agent.recommend(10000, mode="diminishing")
+
+    print("=== Allocation ===")
+    for ch, amt in result["allocation"].items():
+        print(f"{ch}: ${amt:,.2f}")
+
+    print("\n=== Expected Conversions ===")
+    for ch, conv in result["expected_conversions"].items():
+        print(f"{ch}: {conv:.2f}")
+
+    print("\nTotal Expected Conversions:", result["total_expected_conversions"])
+    print("Expected Revenue: ${:,.2f}".format(result["expected_revenue"]))
+
+
+if __name__ == "__main__":
+    main()
