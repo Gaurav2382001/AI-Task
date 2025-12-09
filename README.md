@@ -59,39 +59,6 @@ Demonstrates metrics, plots, and model outputs.
 
 ---
 
-## 🏗 Project Structure
-
-AI Task/
-│
-├── data/
-│ ├── marketing_campaign_dataset.csv
-│ ├── cleaned_marketing_history.csv
-│
-├── notebooks/
-│ └── campaign_agent_demo.ipynb
-│
-├── src/
-│ ├── agent.py
-│ ├── optimizer.py
-│ ├── data_loader.py
-│ ├── benchmarks.py
-│ ├── utils.py
-│ ├── api.py # FastAPI service
-│ └── app.py # Streamlit UI
-│
-├── test/
-│ └── test_agent.py
-│
-├── run_agent.py
-├── prepare_data.py
-├── requirements.txt
-└── README.md
-
-yaml
-Copy code
-
----
-
 ## 🧠 Optimization Logic
 
 ### **Objective**
